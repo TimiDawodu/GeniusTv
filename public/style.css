@@ -21,7 +21,7 @@ section,footer,.panel,.stage,article{position:relative;overflow:clip}
 .grid{isolation:isolate}
 .arrow{width:9.74vw;fill:currentColor}
 .rail{position:fixed;z-index:11;inset:var(--gap) auto var(--gap) var(--gap);width:4.58vw;background:var(--red);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:.76vw}
-.rail>a{width:100%;aspect-ratio:1;display:grid;place-items:center;background:#0002}
+.rail>a{width:100%;aspect-ratio:1;grid-template-rows:100%;display:grid;place-items:center;background:#0002}
 .brand{display:block;width:max-content;font:1000 1.12vw/.78 Arial,sans-serif;letter-spacing:-.082em;transform:scaleX(1.08);-webkit-text-stroke:.042em}
 .brand span{display:block;letter-spacing:-.09em}
 #toggle{width:100%;height:8vw;position:absolute;top:50%;translate:0 -50%;display:grid;place-content:center;gap:.34vw}
@@ -141,7 +141,7 @@ input,select,textarea{border:0;border-bottom:1px solid;background:black;color:va
  :root{--gap:1.56vw;--left:var(--gap);--big:7.6vw}
  body{font-size:2.08vw}
  .rail{inset:var(--gap) var(--gap) auto;width:auto;height:5.75vw;flex-direction:row}
- .rail>a{width:8vw;height:100%}
+ .rail>a{width:8vw;height:100%;grid-template-rows:100%}
  .brand{font-size:1.65vw}
  #toggle{width:8vw;right:0;height:100%;gap:.54vw}
  #toggle i{width:3.4vw;height:.65vw}
@@ -310,7 +310,7 @@ nav a{min-width:58%}
 /* Two equal lines form a single station mark at every scale. */
 svg.brand{width:2.4em;height:auto;fill:currentColor;overflow:visible;transform:none;stroke:none}
 .stage .note h2{font-family:Crossten,Arial,sans-serif;font-weight:700;letter-spacing:-.04em;line-height:1.04}
-.rail .brand{width:66%}
+.rail .brand{width:76%;max-height:86%}
 footer .brand{width:89%;max-height:55svh;margin:0}
 .note,.note p{color:#fff}
 .note{left:12vw;width:25vw}

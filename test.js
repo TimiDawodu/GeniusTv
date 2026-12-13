@@ -39,14 +39,14 @@ assert.match(home,/Nigerian people, places, lifestyle, politics, culture, entert
 console.log('Work, episode, logo and homepage copy passed.');
 for(const path of readdirSync('public',{recursive:true}).filter(x=>x.endsWith('index.html'))){
   const html=await (await get(path)).text();
-  assert.match(html,/rel="icon"[^>]+href="\/genius-v4.svg"/);
-  assert.match(html,/rel="apple-touch-icon"[^>]+href="\/genius-v4-180.png"/);
+  assert.match(html,/rel="icon"[^>]+href="\/genius-v5.svg"/);
+  assert.match(html,/rel="apple-touch-icon"[^>]+href="\/genius-v5-180.png"/);
   assert.match(html,/href="\/favicon.ico"/);
 }
-assert.equal(await (await get('genius-v4.svg')).text(),icon);
-assert.match((await get('genius-v4.svg')).headers.get('content-type'),/image\/svg/);
+assert.equal(await (await get('genius-v5.svg')).text(),icon);
+assert.match((await get('genius-v5.svg')).headers.get('content-type'),/image\/svg/);
 for(const size of [16,32,48,180,192,512]){
-  const r=await get('genius-v4-'+size+'.png');
+  const r=await get('genius-v5-'+size+'.png');
   assert.equal(r.headers.get('content-type'),'image/png');
   const bytes=Buffer.from(await r.arrayBuffer());
   assert.equal(bytes.readUInt32BE(16),size);
@@ -58,5 +58,7 @@ const street=await (await get('streetpinions/')).text();
 assert.match(street,/Vox pop/);
 assert.match(street,/Genius TV channel has received over 4 million views/);
 assert.match(await (await get('the-convo/')).text(),/sit down with experts/);
-assert.match(icon,/stroke-width="8"/);
-assert.match(home,/stroke="currentColor" stroke-width="8"/);
+const outlines=icon.match(/<path [^>]+\/>/g);
+assert.equal(outlines.length,2);
+for(const shape of outlines) assert.equal(home.split(shape).length-1,3);
+assert.match(home,/viewBox="0 0 240 215"/);
