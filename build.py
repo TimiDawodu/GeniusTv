@@ -1,0 +1,129 @@
+"""Build stand-alone documents with shared navigation and motion hooks."""
+from pathlib import Path
+public = Path(__file__).parent / 'public'
+routes = {'':'Home','about':'About','shows':'Shows','work':'Work','appearances':'Appearances',
+          'advertise':'Advertise / Sponsor','contact':'Contact us','take-down':'Content take down request',
+          'streetpinions':'Streetpinions','the-convo':'The Convo','the-issues':'The Issues'}
+arrow = '''<svg class="arrow" viewBox="0 0 187 181" aria-hidden="true"><path d="M76 1 186 70 184 110 79 180 61 142 160 99 1 113 1 72 158 78 58 43Z"/></svg>'''
+brand = '<svg class="brand" viewBox="0 0 240 166" role="img" aria-label="Genius"><text x="3" y="80" textLength="234" lengthAdjust="spacingAndGlyphs">GEN</text><text x="3" y="162" textLength="234" lengthAdjust="spacingAndGlyphs">IUS</text></svg>'
+clock = '<aside><time></time><span>Nigerian TV<br>in our words</span></aside>'
+def link(key,label=None,cls=''):
+    return f'<a class="{cls}" href="/{key+"/" if key else ""}">{label or routes[key]}</a>'
+def picture(i,alt=''):
+    return f'<img src="/{i}.webp" alt="{alt}" loading="lazy">'
+def display(text):
+    return '<span>' + '</span><span>'.join(text.split('|'))+'</span>'
+def intro(text,title,copy='',cls=''):
+    return f'''<section class="intro grid {cls}"><h1>{display(text)}</h1>
+    <a class="down" href="#more" aria-label="Continue">{arrow}</a>
+    <div class="info"><h2>{title}</h2><p>{copy}</p></div></section>'''
+def film():
+    return '''<video class="loop" autoplay muted playsinline loop poster="/cover.webp" src="/loop.mp4" aria-hidden="true"></video>
+    <button class="play" aria-label="Watch The Issues"><span>▶<small>Play</small></span></button>'''
+def hero():
+    heading=f'''<div class="title"><svg viewBox="0 0 1200 306" class="wide" aria-hidden="true">
+    <text x="0" y="141" textLength="740" lengthAdjust="spacingAndGlyphs">READY FOR</text>
+    <text x="0" y="294" textLength="1200" lengthAdjust="spacingAndGlyphs">NIGERIAN TV?</text></svg>
+    <b class="phone">Ready for<br>Nigerian<br>TV?</b>{arrow}</div>'''
+    return f'''<section class="hero"><div class="stage">{film()}
+    <h1 class="sr">Ready for Nigerian TV?</h1>
+    <div aria-hidden="true" class="panel white">{heading}</div>
+    <div class="panel red"><div aria-hidden="true">{heading}</div>
+    <div class="note"><h2>Genius TV brings Nigeria out of the ordinary to your screen.</h2>
+    <p>Genius TV is an online TV station covering Nigerian people, places, lifestyle, politics, culture, entertainment, and more.</p></div></div>
+    <div aria-hidden="true" class="panel orange grid">{heading}</div></div></section>'''
+shows={'the-issues':('issues','Public affairs','The Issues looks at the public debates shaping Nigeria. In this episode, an activist responds to questions about the right to protest during Nnamdi Kanu’s trial.'),
+       'streetpinions':('street','On the street','What would you change about your neighbourhood? We take one question to the street and let passers-by take it from there.'),
+       'the-convo':('still2','In the studio','Artists, organisers and everyday Nigerians pull up a chair to talk about the choices that shaped their lives.')}
+def feature(key):
+    img,tag,copy=shows[key]
+    return f'''<article class="feature">{picture(img)}<div><h2>{routes[key]}</h2><p>{tag}</p></div>
+    <div><p>{copy}</p>{link(key,'Explore show ↗','cta')}</div></article>'''
+def collection():
+    return '''<section class="collection"><h2>The Genius TV<br>Collection</h2><div class="tiles">'''+''.join(
+        link(key,picture(src)+title) for key,src,title in [('streetpinions','street','Streetpinions'),('the-convo','still0','The Convo'),
+        ('the-issues','issues','The Issues'),('appearances','still1','Get on Genius TV')])+'</div></section>'
+def bands():
+    return '<section class="bands">'+''.join(link(k,arrow+label+arrow) for k,label in [('contact','Contact us'),('advertise','Sponsor'),('appearances','Get on TV')])+'</section>'
+def home():
+    return hero()+f'''<section class="manifest"><div class="statement"><h2>Nigerian<br>stories.<br>Real voices.</h2>
+    <div><h3>What’s everyone talking about?</h3><p>We follow the conversations shaping life in Nigeria, from the cost of a bus ride to the next big sound out of Lagos.</p>{link('shows','Our shows ↗','cta')}</div>
+    <div class="ticker">Politics　　 Culture　　 Lifestyle　　 Entertainment　　 People　　 Places　　 Politics　　 Culture　　 Lifestyle</div></div></section>
+    <section class="place">{picture('still1')}<h2>Made in<br>Nigeria</h2><div><h3>On the street, in the studio and everywhere in between.</h3>{link('about','About us ↗','cta')}</div></section>
+    <section class="split"><h2>Meet the<br>shows</h2><div>{link('the-issues',picture('issues')+'The Issues')}{link('streetpinions',picture('street')+'Streetpinions')}{link('the-convo',picture('still2')+'The Convo')}</div></section>'''+collection()+bands()
+def about():
+    return intro('Ready for|Genius TV?|We are!','We’re an online TV station covering Nigerian life, one conversation at a time.',
+      'People, places, politics, entertainment and culture. We put the people who live the story in front of the camera.','about')+'''
+      <section id="more" class="place">'''+picture('still3')+'''<h2>Our<br>approach</h2><div><h3>Start with a question. Give people room to answer.</h3></div></section>'''+''.join(
+      f'<section class="chapter"><div><h2>{heading}</h2><p>{text}</p></div>{picture(img)}<b>0{i}</b></section>'
+      for i,(heading,text,img) in enumerate([('People','On Streetpinions, the microphone moves from one passer-by to the next.','street'),('Places','Markets, bus stops and neighbourhood streets are our locations.','still1'),('Culture','The Convo gives guests time to unpack the ideas behind their work.','still0')],1))+bands()
+def work():
+    roles=[
+        ('Interviewer / Vox Pop Host','In person in Lagos · Flexible shoot dates','Ask people on the street about politics, culture and everyday life. Bring a short on-camera introduction to your application.','Z95Wvo'),
+        ('Videographer','Lagos · Project-based','Film on location and in the studio, working with the production team on framing, lighting and sound.','zEx4lR'),
+        ('Mobile Videographer','Lagos · On location','Capture interviews and events on a smartphone and deliver organised footage to the edit team.','q5ZgoG'),
+        ('Video Editor','Full-time · Hybrid or remote','Edit interviews, documentaries and podcasts. The role calls for at least three years of experience and a showreel.','q490ld'),
+        ('Mobile Video Editor','Lagos · Remote editing may be possible','Turn raw footage into short videos for social media, with clear captions, clean audio and tight cuts.','5XBoRo'),
+        ('Live Streaming Operator','Lagos · Project-based','Set up live broadcasts, test the feeds and monitor video and sound throughout each stream.','LDZjV1')]
+    html='<section class="jobs grid"><h1>Work with us</h1><h2>Genius TV</h2>'
+    for i,(name,location,summary,form) in enumerate(roles):
+        if i==1: html+='<h2>Related roles at Genius Creative Brands</h2>'
+        html+=f'<article><div><h3>{name}</h3><p>{location}</p></div><p>{summary}</p><a class="cta" href="https://tally.so/r/{form}" target="_blank" rel="noopener" aria-label="Apply for {name} in a new tab">Apply</a></article>'
+    return html+'<a class="all-jobs" href="https://geniuscreativebrands.notion.site/2026-Openings-At-Genius-Creative-Brands-3335c239236e800ca5b5face6cef556d" target="_blank" rel="noopener">All 2026 openings at Genius Creative Brands</a></section>'
+
+def show(key):
+    img,tag,copy=shows[key]
+    if key=='the-issues':
+        return f'''<section class="episode grid"><h1>The Issues</h1><div class="episode-layout">
+        <iframe src="https://player.vimeo.com/video/1255008674?dnt=1" title="The Issues — Nnamdi Kanu’s trial and the right to protest" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <div><h2>{tag}</h2><p>{copy}</p><a class="cta" href="https://vimeo.com/1255008674" target="_blank" rel="noopener">Watch on Vimeo</a></div>
+        </div></section>'''+feature('streetpinions')+bands()
+    other='the-convo' if key=='streetpinions' else 'the-issues'
+    return f'''<section class="work">{picture(img)}<h1>{routes[key]}</h1></section>
+    <section class="detail grid"><h2>{tag}</h2><div><h3>{copy}</h3>{link('appearances','Apply to appear ↗','cta')}
+    <button class="cta watch">Play station reel ▶</button></div></section>'''+feature(other)+bands()
+forms={
+ 'appearances':('Get on|Genius TV','Have a story to tell?','Tell us who you are and what you’d like to talk about.','Your story','Request an appearance'),
+ 'advertise':('Advertise|or sponsor','Reach Nigerians watching at home and abroad.','Tell us about your brand, your audience and your campaign dates.','Campaign brief','Send proposal'),
+ 'contact':('Contact|us','What’s on your mind?','For feedback, story tips and general enquiries, write to our team.','Message','Send message'),
+ 'take-down':('Content|take down|request','Request a review of published content.','Identify the material, explain your connection to it and tell us what you want reviewed.','Reason for removal and relevant timestamps','Submit request')}
+def form(key):
+    text,title,copy,label,action=forms[key]
+    extra={'appearances':'<label>Show<select name="topic"><option>Streetpinions</option><option>The Convo</option><option>The Issues</option></select></label>',
+    'advertise':'<label>Brand or organisation<input name="topic" required maxlength="180"></label>',
+    'take-down':'<label>Content URL<input name="topic" type="url" required maxlength="900"></label>'}.get(key,'')
+    return intro(text,title,copy,'form-head')+f'''<section class="form" id="more"><h2>{action}</h2>
+    <form method="post" action="/requests"><input type="hidden" name="kind" value="{key}">
+    <label>Full name<input name="name" required autocomplete="name" maxlength="120"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>{extra}
+    <label>{label}<textarea name="message" rows="4" required maxlength="5000"></textarea></label>
+    <p>Genius TV stores these details to review and respond to your request.</p>
+    <button class="cta">{action} ↗</button><p role="status"></p></form></section>'''
+def page(key,body):
+    nav=''.join(link(k,arrow+routes[k]) for k in list(routes)[:7])
+    return f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8">
+    <title>{routes[key]} — Genius TV</title><meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Genius TV | {routes[key]} — Nigerian people, places, lifestyle, politics, culture and entertainment.">
+    <meta name="theme-color" content="#760000"><link rel="icon" href="/mark.svg">
+    <link rel="preload" href="/anton.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+    <body><a class="skip" href="#main">Skip to content</a>
+    <header class="rail"><a aria-label="Genius TV home" href="/">{brand}</a>
+    <button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+    <button id="scroll">Scroll for more</button></header>
+    <div id="menu" inert><div class="links grid"><nav>{nav}</nav>{link('take-down')}</div>{picture('still3')}</div>
+    {clock}<main id="main">{body}</main>
+    <footer class="grid"><a href="/" aria-label="Genius TV home">{brand}</a>
+    <div><p>Explore</p>{''.join(link(k) for k in list(routes)[:4])}</div>
+    <div><p>Get involved</p>{''.join(link(k) for k in list(routes)[4:8])}</div>
+    <small>Copyright © Genius TV 2026</small>{link('contact','Say hello ↗','hello')}</footer>
+    <dialog aria-label="Genius TV station reel"><button>Close ×</button>
+    <video controls playsinline preload="none" src="/reel.mp4" aria-label="Genius TV montage with instrumental music"></video></dialog>
+    <div class="wipe" aria-hidden="true">{brand}</div></body></html>'''
+content={'':home(),'about':about(),'work':work(),'shows':intro('Meet the|shows','Street interviews, studio conversations and public affairs.','Watch Streetpinions, The Convo and The Issues.','shows')+'<div id="more">'+''.join(map(feature,shows))+'</div>'+bands()}
+content.update({k:show(k) for k in shows})
+content.update({k:form(k) for k in forms})
+for key,body in content.items():
+    folder=public/key
+    folder.mkdir(exist_ok=True)
+    (folder/'index.html').write_text(page(key,body).replace("↗",'<span class="diagonal">↗</span>'),encoding='utf8')

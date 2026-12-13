@@ -1,0 +1,7 @@
+dist/
+.openai/
+.env
+.env.*
+node_modules/
+__pycache__/
+*.sqlite*
