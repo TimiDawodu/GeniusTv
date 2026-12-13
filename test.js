@@ -37,3 +37,19 @@ const icon=await (await get('mark.svg')).text();
 assert.match(icon,/data-letters="GEN".*data-letters="IUS"/);
 assert.match(home,/Nigerian people, places, lifestyle, politics, culture, entertainment, and more/);
 console.log('Work, episode, logo and homepage copy passed.');
+for(const path of readdirSync('public',{recursive:true}).filter(x=>x.endsWith('index.html'))){
+  const html=await (await get(path)).text();
+  assert.match(html,/rel="icon"[^>]+href="\/genius-v3.svg"/);
+  assert.match(html,/rel="apple-touch-icon"[^>]+href="\/genius-v3-180.png"/);
+  assert.match(html,/href="\/favicon.ico"/);
+}
+assert.equal(await (await get('genius-v3.svg')).text(),icon);
+assert.match((await get('genius-v3.svg')).headers.get('content-type'),/image\/svg/);
+for(const size of [16,32,48,180,192,512]){
+  const r=await get('genius-v3-'+size+'.png');
+  assert.equal(r.headers.get('content-type'),'image/png');
+  const bytes=Buffer.from(await r.arrayBuffer());
+  assert.equal(bytes.readUInt32BE(16),size);
+  assert.equal(bytes.readUInt32BE(20),size);
+}
+console.log('Icon declarations, SVG and PNG sizes passed.');

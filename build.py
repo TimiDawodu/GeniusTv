@@ -7,7 +7,7 @@ routes = {'':'Home','about':'About','shows':'Shows','work':'Work','appearances':
 arrow = '''<svg class="arrow" viewBox="0 0 187 181" aria-hidden="true"><path d="M76 1 186 70 184 110 79 180 61 142 160 99 1 113 1 72 158 78 58 43Z"/></svg>'''
 # Use the same Crossten Bold outlines as the standalone favicon.
 letters = (public/'mark.svg').read_text().split('<path',1)[1].split('</g>')[0]
-brand = f'<svg class="brand" viewBox="0 0 240 164" role="img" aria-label="Genius"><path{letters}</svg>'
+brand = f'<svg class="brand" viewBox="0 0 240 166" role="img" aria-label="Genius"><path{letters}</svg>'
 clock = '<aside><time></time><span>Nigerian TV<br>in our words</span></aside>'
 def link(key,label=None,cls=''):
     return f'<a class="{cls}" href="/{key+"/" if key else ""}">{label or routes[key]}</a>'
@@ -109,7 +109,14 @@ def page(key,body):
     return f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8">
     <title>{routes[key]} — Genius TV</title><meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Genius TV | {routes[key]} — Nigerian people, places, lifestyle, politics, culture and entertainment.">
-    <meta name="theme-color" content="#760000"><link rel="icon" href="/mark.svg">
+    <meta name="theme-color" content="#760000">
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+    <link rel="icon" type="image/png" sizes="16x16" href="/genius-v3-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/genius-v3-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/genius-v3-48.png">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/genius-v3.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/genius-v3-180.png">
+    <link rel="manifest" href="/genius-v3.webmanifest">
     <link rel="preload" href="/crossten-bold.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/anton.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
     <body><a class="skip" href="#main">Skip to content</a>
