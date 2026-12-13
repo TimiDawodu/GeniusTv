@@ -5,7 +5,9 @@ routes = {'':'Home','about':'About','shows':'Shows','work':'Work','appearances':
           'advertise':'Advertise / Sponsor','contact':'Contact us','take-down':'Content take down request',
           'streetpinions':'Streetpinions','the-convo':'The Convo','the-issues':'The Issues'}
 arrow = '''<svg class="arrow" viewBox="0 0 187 181" aria-hidden="true"><path d="M76 1 186 70 184 110 79 180 61 142 160 99 1 113 1 72 158 78 58 43Z"/></svg>'''
-brand = '<svg class="brand" viewBox="0 0 240 166" role="img" aria-label="Genius"><text x="3" y="80" textLength="234" lengthAdjust="spacingAndGlyphs">GEN</text><text x="3" y="162" textLength="234" lengthAdjust="spacingAndGlyphs">IUS</text></svg>'
+# Use the same Crossten Bold outlines as the standalone favicon.
+letters = (public/'mark.svg').read_text().split('<path',1)[1].split('</g>')[0]
+brand = f'<svg class="brand" viewBox="0 0 240 164" role="img" aria-label="Genius"><path{letters}</svg>'
 clock = '<aside><time></time><span>Nigerian TV<br>in our words</span></aside>'
 def link(key,label=None,cls=''):
     return f'<a class="{cls}" href="/{key+"/" if key else ""}">{label or routes[key]}</a>'
@@ -22,11 +24,14 @@ def film():
     <button class="play" aria-label="Watch The Issues"><span>▶<small>Play</small></span></button>'''
 def hero():
     heading=f'''<div class="title"><svg viewBox="0 0 1200 306" class="wide" aria-hidden="true">
-    <text x="0" y="141" textLength="740" lengthAdjust="spacingAndGlyphs">READY FOR</text>
-    <text x="0" y="294" textLength="1200" lengthAdjust="spacingAndGlyphs">NIGERIAN TV?</text></svg>
-    <b class="phone">Ready for<br>Nigerian<br>TV?</b>{arrow}</div>'''
+    <text x="0" y="141" textLength="808" lengthAdjust="spacingAndGlyphs">NIGERIAN TV,</text>
+    <text x="0" y="294" textLength="1200" lengthAdjust="spacingAndGlyphs">OUT OF THE ORDINARY</text></svg>
+    <svg class="phone" viewBox="0 0 940 462" aria-hidden="true">
+    <text x="0" y="138" textLength="937" lengthAdjust="spacingAndGlyphs">NIGERIAN TV,</text>
+    <text x="0" y="292" textLength="795" lengthAdjust="spacingAndGlyphs">OUT OF THE</text>
+    <text x="0" y="446" textLength="748" lengthAdjust="spacingAndGlyphs">ORDINARY</text></svg>{arrow}</div>'''
     return f'''<section class="hero"><div class="stage">{film()}
-    <h1 class="sr">Ready for Nigerian TV?</h1>
+    <h1 class="sr">Nigerian TV, out of the ordinary.</h1>
     <div aria-hidden="true" class="panel white">{heading}</div>
     <div class="panel red"><div aria-hidden="true">{heading}</div>
     <div class="note"><h2>Genius TV brings Nigeria out of the ordinary to your screen.</h2>
@@ -105,7 +110,7 @@ def page(key,body):
     <title>{routes[key]} — Genius TV</title><meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Genius TV | {routes[key]} — Nigerian people, places, lifestyle, politics, culture and entertainment.">
     <meta name="theme-color" content="#760000"><link rel="icon" href="/mark.svg">
-    <link rel="preload" href="/anton.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="/crossten-bold.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/anton.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
     <body><a class="skip" href="#main">Skip to content</a>
     <header class="rail"><a aria-label="Genius TV home" href="/">{brand}</a>

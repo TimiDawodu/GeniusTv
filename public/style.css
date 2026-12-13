@@ -1,3 +1,4 @@
+@font-face{font-family:Crossten;src:url(/crossten-bold.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:Anton;src:url(/anton.ttf);font-display:swap}
 :root{--wine:#760000;--orange:#f85e34;--paper:#eee3d1;--ink:#020202;--red:#ce1f1a;--gap:1.042vw;--left:7.08vw;--ease:cubic-bezier(.45,0,.55,1);--big:10.7vw}
 *{box-sizing:border-box}
@@ -188,7 +189,7 @@ input,select,textarea{border:0;border-bottom:1px solid;background:black;color:va
  .links>a{bottom:7vw}
  .wide{display:none}
  .title{top:23.7vw;width:94vw}
- .phone{display:block;font:15.5vw/.995 Anton;text-transform:uppercase;transform:scaleX(1.21);transform-origin:left}
+ .phone{display:block;width:100%;fill:currentColor;font:148px Anton}
  .title .arrow{width:14.2vw;top:32vw;right:0}
  .orange{clip-path:polygon(0 0,100% 0,100% min(85vw,46svh),0 min(73vw,40svh))}
  .red{clip-path:polygon(0 calc(100% - 53vw),15% calc(100% - 48vw),100% calc(100% - 53vw),100% 100%,0 100%)}
@@ -224,7 +225,7 @@ input,select,textarea{border:0;border-bottom:1px solid;background:black;color:va
 }
 @media(max-width:599px) and (max-aspect-ratio: 1/2){.play span{top:53%}}
 @media(max-width:599px) and (min-aspect-ratio: 3/5){
- .phone{font-size:12vw}.title .arrow{top:22vw}.title{top:19vw}
+ .phone{width:79%}.title .arrow{top:22vw}.title{top:19vw}
  .orange{clip-path:polygon(0 0,100% 0,100% 64vw,0 56vw)}
  .note h2{font-size:6.8vw}.note p{font-size:3.7vw}
  .play span{width:14vw;top:55%}
@@ -265,7 +266,7 @@ nav a{min-width:58%}
  .work h1{font-size:13.6vw}
  .note p{font-size:4.2vw;max-width:35ch}
  .note h2{font-size:8.5vw;max-width:85vw}
- .phone{transform:scaleX(1.25)}
+
  .play span{top:54%}
  .about .down{position:static}
 }
@@ -298,8 +299,8 @@ nav a{min-width:58%}
 @media(max-width:599px) and (min-aspect-ratio:3/5){.stage .play span{top:55%}}
 @media(max-width:1024px){nav a{min-width:auto}}
 /* Two equal lines form a single station mark at every scale. */
-svg.brand{width:2.4em;height:auto;fill:currentColor;overflow:visible;transform:none;stroke:currentColor;stroke-width:2.7;letter-spacing:-.085em}
-.brand text{font-family:Arial,sans-serif;font-size:105px;font-weight:1000;-webkit-text-stroke:0}
+svg.brand{width:2.4em;height:auto;fill:currentColor;overflow:visible;transform:none;stroke:none}
+.stage .note h2{font-family:Crossten,Arial,sans-serif;font-weight:700;letter-spacing:-.04em;line-height:1.04}
 .rail .brand{width:66%}
 footer .brand{width:89%;max-height:55svh;margin:0}
 .note,.note p{color:#fff}
