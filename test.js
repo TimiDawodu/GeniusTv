@@ -14,7 +14,7 @@ for(const name of readdirSync('public',{recursive:true})){
 }
 assert.equal((await get('loop.mp4',{headers:{Range:'bytes=0-499'}})).status,206);
 for(const kind of ['advertise','contact','take-down','appearances']){
- const body={kind,name:'Test',email:'test@example.org',topic:kind==='appearances'?'The Issues':'https://example.org',message:'Sample'};
+ const body={kind,name:'Test',email:'test@example.org',topic:kind==='appearances'?'StreetPinions':'https://example.org',message:'Sample'};
  const post=()=>get('requests',{body:JSON.stringify(body),method:'POST',headers:{'Content-Type':'application/json'}});
  assert.equal((await post()).status,201);
  body.email='';
@@ -39,17 +39,24 @@ assert.match(home,/Nigerian people, places, lifestyle, politics, culture, entert
 console.log('Work, episode, logo and homepage copy passed.');
 for(const path of readdirSync('public',{recursive:true}).filter(x=>x.endsWith('index.html'))){
   const html=await (await get(path)).text();
-  assert.match(html,/rel="icon"[^>]+href="\/genius-v3.svg"/);
-  assert.match(html,/rel="apple-touch-icon"[^>]+href="\/genius-v3-180.png"/);
+  assert.match(html,/rel="icon"[^>]+href="\/genius-v4.svg"/);
+  assert.match(html,/rel="apple-touch-icon"[^>]+href="\/genius-v4-180.png"/);
   assert.match(html,/href="\/favicon.ico"/);
 }
-assert.equal(await (await get('genius-v3.svg')).text(),icon);
-assert.match((await get('genius-v3.svg')).headers.get('content-type'),/image\/svg/);
+assert.equal(await (await get('genius-v4.svg')).text(),icon);
+assert.match((await get('genius-v4.svg')).headers.get('content-type'),/image\/svg/);
 for(const size of [16,32,48,180,192,512]){
-  const r=await get('genius-v3-'+size+'.png');
+  const r=await get('genius-v4-'+size+'.png');
   assert.equal(r.headers.get('content-type'),'image/png');
   const bytes=Buffer.from(await r.arrayBuffer());
   assert.equal(bytes.readUInt32BE(16),size);
   assert.equal(bytes.readUInt32BE(20),size);
 }
 console.log('Icon declarations, SVG and PNG sizes passed.');
+
+const street=await (await get('streetpinions/')).text();
+assert.match(street,/Vox pop/);
+assert.match(street,/Genius TV channel has received over 4 million views/);
+assert.match(await (await get('the-convo/')).text(),/sit down with experts/);
+assert.match(icon,/stroke-width="8"/);
+assert.match(home,/stroke="currentColor" stroke-width="8"/);

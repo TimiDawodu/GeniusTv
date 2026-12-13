@@ -369,3 +369,5 @@ footer .brand{width:89%;max-height:55svh;margin:0}
 }
 @media(max-width:599px) and (min-aspect-ratio:3/5){.note h2{font-size:5.7vw}.note p{font-size:3.65vw}}
 @media(max-width:1024px) and (orientation:landscape){.stage .play{--size:48px}.note h2{font-size:2.7vw}.note p{margin-top:.45vw;font-size:1.85vw}}
+
+.detail .reach{margin:1.25em 0 1.75em;max-width:38ch;font:700 clamp(16px,1.5vw,24px)/1.25 Crossten,Arial,sans-serif;color:var(--orange)}

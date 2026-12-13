@@ -15,7 +15,7 @@ async function submit(req,db){
   if(!['contact','take-down','appearances','advertise'].includes(kind)||!/^\S+@[^@\s]+\.[^@\s]+$/.test(email))return fail();
   if(kind!=='contact'&&!topic)return fail();
   if(kind==='take-down'&&!/^https?:\/\/[^\s/]+/i.test(topic))return fail();
-  if(kind==='appearances'&&!['Streetpinions','The Convo','The Issues'].includes(topic))return fail();
+  if(kind==='appearances'&&!['StreetPinions','Streetpinions','The Convo','The Issues'].includes(topic))return fail();
   const id=crypto.randomUUID();
   await db.prepare('INSERT INTO requests (id,kind,name,email,topic,message) VALUES (?,?,?,?,?,?)').bind(id,kind,name,email,topic,message).run();
   return Response.json({id},{status:201});
