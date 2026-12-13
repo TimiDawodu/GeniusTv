@@ -28,6 +28,8 @@ assert.match(await (await get('the-issues/')).text(),/player.vimeo.com\/video\/1
 const home=await (await get('')).text();
 assert.equal(home.match(/data-letters="GEN"/g).length,3);
 assert.equal(home.match(/data-letters="IUS"/g).length,3);
+assert.match(home,/<button class="play" aria-label="Watch The Issues"><span aria-hidden="true"><svg/);
+assert.doesNotMatch(home,/▶/);
 assert.match(home,/Nigerian TV, out of the ordinary\./);
 assert.doesNotMatch(home,/ready for Nigerian TV/i);
 assert.equal((await get('crossten-bold.woff')).status,200);

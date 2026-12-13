@@ -62,6 +62,7 @@ nav a:is(:hover,:focus-visible) .arrow{scale:1}
 .note p{margin-top:2.35vw}
 .play{width:100%;height:100%;cursor:pointer}
 .play span{display:grid;place-content:center;background:#f8a351;color:#fff;width:6vw;aspect-ratio:1;border-radius:43% 52% 46% 49%;position:absolute;top:50%;left:50%;translate:-50% -50%;scale:0;transition:scale .35s;pointer-events:none}
+.play svg{display:block;width:1.2vw;height:1.2vw}
 .play:hover span,.play:focus-visible span{scale:1}
 .play small{position:absolute;top:112%;left:50%;translate:-50%;font:1vw Anton;text-transform:uppercase}
 dialog{position:fixed;inset:0;background:black;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none}
@@ -160,7 +161,22 @@ input,select,textarea{border:0;border-bottom:1px solid;background:black;color:va
  .white .title,.red .title{display:none}
  .note{left:var(--gap);right:var(--gap);width:auto;bottom:var(--gap)}
  .note p{max-width:none;margin-top:1.5vw}
- .play span{scale:1;width:10.4vw}
+ /* Place the tap target within the visible footage as the hero opens. */
+ .stage .play{
+   --size:clamp(52px,14vw,68px);
+   appearance:none;touch-action:manipulation;
+   inset:auto clamp(16px,5vw,36px) var(--play-bottom,30%) auto;
+   width:var(--size);height:var(--size);border-radius:50%;
+   color:#fff;background:#f85e34;box-shadow:0 2px 12px #0004;
+   transition:scale .15s ease;
+ }
+ .stage .play:active{scale:.93}
+ .stage .play:focus-visible{outline:3px solid white;outline-offset:4px}
+ .stage .play span{
+   position:static;display:grid;place-items:center;place-content:normal;
+   translate:none;scale:1;width:100%;height:100%;background:none;
+ }
+ .stage .play svg{width:calc(var(--size)*.48);height:calc(var(--size)*.48)}
  .play small{display:none}
  .statement,.intro,.work,.place,.split,.chapter,.form,.detail,footer,.feature,.collection{padding:11vw var(--gap) 3vw}
  .statement>div:not(.ticker),.place>div,.feature>div+div{width:38vw}
@@ -195,7 +211,6 @@ input,select,textarea{border:0;border-bottom:1px solid;background:black;color:va
  .red{clip-path:polygon(0 calc(100% - 53vw),15% calc(100% - 48vw),100% calc(100% - 53vw),100% 100%,0 100%)}
  .note p{margin-top:3vw}
  h3,.note h2,.info h2{font-size:8.5vw}
- .play span{width:21vw}
  .statement,.intro,.work,.place,.split,.chapter,.form,.detail,footer,.feature,.collection{padding:24vw var(--gap) 5vw}
  .statement,.feature,.place,.split,.form,.chapter,.detail,.info{flex-direction:column;align-items:start;justify-content:flex-start;gap:8vw}
  .statement>div:not(.ticker),.place>div,.feature>div+div,.info h2,.info p,.form form,.detail>div,.chapter img,.split img{width:100%;max-width:none}
@@ -223,12 +238,10 @@ input,select,textarea{border:0;border-bottom:1px solid;background:black;color:va
  .form,.detail{padding-bottom:15vw}
  .detail .cta{margin-bottom:2vw}
 }
-@media(max-width:599px) and (max-aspect-ratio: 1/2){.play span{top:53%}}
 @media(max-width:599px) and (min-aspect-ratio: 3/5){
  .phone{width:79%}.title .arrow{top:22vw}.title{top:19vw}
  .orange{clip-path:polygon(0 0,100% 0,100% 64vw,0 56vw)}
  .note h2{font-size:6.8vw}.note p{font-size:3.7vw}
- .play span{width:14vw;top:55%}
 }
 @media(prefers-reduced-motion:reduce){
  *{transition:none!important;animation:none!important}
@@ -267,7 +280,6 @@ nav a{min-width:58%}
  .note p{font-size:4.2vw;max-width:35ch}
  .note h2{font-size:8.5vw;max-width:85vw}
 
- .play span{top:54%}
  .about .down{position:static}
 }
 @media(max-width:599px) and (min-aspect-ratio:3/5){
@@ -275,7 +287,7 @@ nav a{min-width:58%}
  .intro{min-height:max(100svh,158vw)}
 }
 @media(min-width:600px) and (max-width:1024px) and (orientation:landscape){
- .intro{min-height:85vw}.stage .play span{top:60%;width:7vw}
+ .intro{min-height:85vw}
  .title{top:9vw;width:45vw}.title .arrow{top:5vw}
  .orange{clip-path:polygon(0 0,100% 0,100% 24vw,0 20vw)}
  .note h2{font-size:3vw}.note p{font-size:1.7vw}
@@ -285,7 +297,6 @@ nav a{min-width:58%}
 .diagonal:before,.diagonal:after{content:'';position:absolute;right:0;top:0}
 .diagonal:before{width:.62em;height:.62em;border-top:.105em solid;border-right:.105em solid}
 .diagonal:after{width:.92em;height:.105em;transform-origin:right center;transform:rotate(-45deg);background:currentColor;right:.05em}
-@media(max-width:599px){.stage .play span{top:62%}}
 /* Keep the full-bleed opening frame behind the incoming work panel. */
 @media(prefers-reduced-motion:no-preference){
  main:has(>.work+.feature)>.work{position:sticky;top:0}
@@ -295,8 +306,6 @@ nav a{min-width:58%}
  .links nav a{transform:translateY(18%);opacity:0}
  .open .links nav a{transform:none;opacity:1;transition:padding .35s var(--ease),color .35s,transform .38s var(--ease) var(--delay),opacity .32s var(--delay)}
 }
-@media(max-width:599px){.stage .play span{top:61%}}
-@media(max-width:599px) and (min-aspect-ratio:3/5){.stage .play span{top:55%}}
 @media(max-width:1024px){nav a{min-width:auto}}
 /* Two equal lines form a single station mark at every scale. */
 svg.brand{width:2.4em;height:auto;fill:currentColor;overflow:visible;transform:none;stroke:none}
@@ -351,7 +360,6 @@ footer .brand{width:89%;max-height:55svh;margin:0}
  .jobs h2{margin:12vw 0 5vw}
  .jobs h3{font-size:9vw}
  .jobs .cta{justify-self:start}
- .stage .play span{top:61%;width:14vw}
  .episode-layout{margin-top:8vw}
 }
 @media(max-width:1024px){
@@ -359,6 +367,5 @@ footer .brand{width:89%;max-height:55svh;margin:0}
  .stage .loop{object-fit:cover;height:min(74vw,100svh);top:var(--screen-center,50%);translate:0 -50%}
  .stage .red{clip-path:polygon(0 calc(100% - var(--depth,24vw)),15% calc(100% - var(--depth,24vw) + 2vw),100% calc(100% - var(--depth,24vw)),100% 100%,0 100%)}
 }
-@media(max-width:599px) and (min-aspect-ratio:3/5){.note h2{font-size:5.7vw}.note p{font-size:3.65vw}.stage .play span{top:52%}}
-@media(max-width:1024px) and (orientation:landscape){.note h2{font-size:2.7vw}.note p{margin-top:.45vw;font-size:1.85vw}.stage .play span{top:53%}}
-@media(max-width:599px) and (max-aspect-ratio:1/2){.stage .play span{top:62%}}
+@media(max-width:599px) and (min-aspect-ratio:3/5){.note h2{font-size:5.7vw}.note p{font-size:3.65vw}}
+@media(max-width:1024px) and (orientation:landscape){.stage .play{--size:48px}.note h2{font-size:2.7vw}.note p{margin-top:.45vw;font-size:1.85vw}}

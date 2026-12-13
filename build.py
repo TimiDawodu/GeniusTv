@@ -21,7 +21,7 @@ def intro(text,title,copy='',cls=''):
     <div class="info"><h2>{title}</h2><p>{copy}</p></div></section>'''
 def film():
     return '''<video class="loop" autoplay muted playsinline loop poster="/cover.webp" src="/loop.mp4" aria-hidden="true"></video>
-    <button class="play" aria-label="Watch The Issues"><span>▶<small>Play</small></span></button>'''
+    <button class="play" aria-label="Watch The Issues"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M6 4.5a1 1 0 0 1 1.52-.85l12.4 7.5a1 1 0 0 1 0 1.7l-12.4 7.5A1 1 0 0 1 6 19.5Z"/></svg><small>Play</small></span></button>'''
 def hero():
     heading=f'''<div class="title"><svg viewBox="0 0 1200 306" class="wide" aria-hidden="true">
     <text x="0" y="141" textLength="808" lengthAdjust="spacingAndGlyphs">NIGERIAN TV,</text>
@@ -86,7 +86,7 @@ def show(key):
     other='the-convo' if key=='streetpinions' else 'the-issues'
     return f'''<section class="work">{picture(img)}<h1>{routes[key]}</h1></section>
     <section class="detail grid"><h2>{tag}</h2><div><h3>{copy}</h3>{link('appearances','Apply to appear ↗','cta')}
-    <button class="cta watch">Play station reel ▶</button></div></section>'''+feature(other)+bands()
+    <button class="cta watch">Play station reel</button></div></section>'''+feature(other)+bands()
 forms={
  'appearances':('Get on|Genius TV','Have a story to tell?','Tell us who you are and what you’d like to talk about.','Your story','Request an appearance'),
  'advertise':('Advertise|or sponsor','Reach Nigerians watching at home and abroad.','Tell us about your brand, your audience and your campaign dates.','Campaign brief','Send proposal'),

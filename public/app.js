@@ -112,7 +112,13 @@ function scrollMotion(){
     $('.red').style.setProperty('--depth',depth+'px');
     const center=(top+height-depth+innerWidth*.01)/2;
     const reveal=motion ? clamp(scrollY/(height*.68)) : 0;
-    loop.style.setProperty('--screen-center',(center+(height/2-center)*reveal)+'px');
+    const videoCenter=center+(height/2-center)*reveal;
+    loop.style.setProperty('--screen-center',videoCenter+'px');
+    const videoBottom=videoCenter+loop.offsetHeight/2;
+    const panelTop=height-depth+height*1.05*reveal;
+    const inset=innerWidth>height ? 10 : Math.min(32,Math.max(16,innerWidth*.05));
+    const bottom=height-Math.min(height,videoBottom,panelTop)+inset;
+    $('.play').style.setProperty('--play-bottom',bottom+'px');
   }
   if(!motion)return;
   const distance=scrollY-progress;
@@ -156,6 +162,7 @@ addEventListener('resize',()=>{
   schedule();
 });
 toggle.addEventListener('click',schedule);
+if(hero) document.fonts.ready.then(schedule);
 schedule();
 if(motion){
   const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
