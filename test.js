@@ -78,3 +78,4 @@ for(const route of ['the-convo/', 'shows/', 'about/', 'streetpinions/']){
   const page=await (await get(route)).text();
   assert.ok(page.includes('src="/convo-camera.webp"'),route);
 }
+assert.ok(home.includes('poster="/hero-start.webp" src="/loop.mp4"'));

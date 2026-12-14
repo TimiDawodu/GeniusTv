@@ -21,7 +21,7 @@ def intro(text,title,copy='',cls=''):
     <a class="down" href="#more" aria-label="Continue">{arrow}</a>
     <div class="info"><h2>{title}</h2><p>{copy}</p></div></section>'''
 def film():
-    return '''<video class="loop" autoplay muted playsinline loop poster="/cover.webp" src="/loop.mp4" aria-hidden="true"></video>
+    return '''<video class="loop" autoplay muted playsinline loop poster="/hero-start.webp" src="/loop.mp4" aria-hidden="true"></video>
     <button class="play" aria-label="Watch The Issues"><span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M6 4.5a1 1 0 0 1 1.52-.85l12.4 7.5a1 1 0 0 1 0 1.7l-12.4 7.5A1 1 0 0 1 6 19.5Z"/></svg><small>Play</small></span></button>'''
 def hero():
     heading=f'''<div class="title"><svg viewBox="0 0 1200 306" class="wide" aria-hidden="true">
