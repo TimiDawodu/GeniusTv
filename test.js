@@ -62,3 +62,8 @@ const outlines=icon.match(/<path [^>]+\/>/g);
 assert.equal(outlines.length,2);
 for(const shape of outlines) assert.equal(home.split(shape).length-1,3);
 assert.match(home,/viewBox="0 0 240 215"/);
+assert.match(home,/<h2>Our Content<\/h2>/);
+assert.doesNotMatch(home,/The Genius TV<br>Collection/);
+assert.match(home,/class="loop"[^>]*src="\/loop.mp4"/);
+assert.match(home,/href="\/the-issues\/"><img src="\/issues.webp"/);
+assert.match(home,/href="\/the-convo\/"><img src="\/still0.webp"/);

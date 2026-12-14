@@ -45,7 +45,7 @@ def feature(key):
     return f'''<article class="feature">{picture(img)}<div><h2>{routes[key]}</h2><p>{tag}</p></div>
     <div><p>{copy}</p>{link(key,'Explore show ↗','cta')}</div></article>'''
 def collection():
-    return '''<section class="collection"><h2>The Genius TV<br>Collection</h2><div class="tiles">'''+''.join(
+    return '''<section class="collection"><h2>Our Content</h2><div class="tiles">'''+''.join(
         link(key,picture(src)+title) for key,src,title in [('streetpinions','street','StreetPinions'),('the-convo','still0','The Convo'),
         ('the-issues','issues','The Issues'),('appearances','still1','Get on Genius TV')])+'</div></section>'
 def bands():
