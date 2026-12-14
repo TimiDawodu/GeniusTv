@@ -67,3 +67,8 @@ assert.doesNotMatch(home,/The Genius TV<br>Collection/);
 assert.match(home,/class="loop"[^>]*src="\/loop.mp4"/);
 assert.match(home,/href="\/the-issues\/"><img src="\/issues.webp"/);
 assert.match(home,/href="\/the-convo\/"><img src="\/still0.webp"/);
+assert.equal(home.split('href="/streetpinions/"><img src="/streetpinions.webp"').length - 1,2);
+assert.match(home,/href="\/appearances\/"><img src="\/presenter.webp"/);
+assert.match(home,/class="place"><img src="\/made-in-nigeria.webp"[^>]*><h2>Made in/);
+assert.match(street,/class="work"><img src="\/streetpinions.webp"/);
+console.log('Genius TV photo placements passed.');

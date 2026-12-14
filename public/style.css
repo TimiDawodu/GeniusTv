@@ -371,3 +371,10 @@ footer .brand{width:89%;max-height:55svh;margin:0}
 @media(max-width:1024px) and (orientation:landscape){.stage .play{--size:48px}.note h2{font-size:2.7vw}.note p{margin-top:.45vw;font-size:1.85vw}}
 
 .detail .reach{margin:1.25em 0 1.75em;max-width:38ch;font:700 clamp(16px,1.5vw,24px)/1.25 Crossten,Arial,sans-serif;color:var(--orange)}
+
+.tiles img[src="/presenter.webp"]{object-position:60% 40%}
+@media(max-aspect-ratio:1/1){
+ .place:has(img[src="/made-in-nigeria.webp"]),.feature:has(img[src="/streetpinions.webp"]),.work:has(img[src="/streetpinions.webp"]){min-height:0;padding-top:61vw;background:black}
+ :is(.place,.feature,.work) img:is([src="/streetpinions.webp"],[src="/made-in-nigeria.webp"]){height:56.25vw;object-position:center;scale:1;translate:none}
+ .split img[src="/streetpinions.webp"],.chapter img[src="/streetpinions.webp"]{height:auto}
+}

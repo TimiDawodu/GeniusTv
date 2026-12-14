@@ -12,6 +12,7 @@ clock = '<aside><time></time><span>Nigerian TV<br>in our words</span></aside>'
 def link(key,label=None,cls=''):
     return f'<a class="{cls}" href="/{key+"/" if key else ""}">{label or routes[key]}</a>'
 def picture(i,alt=''):
+    alt=alt or {'streetpinions':'A StreetPinions presenter interviews a woman in red.', 'made-in-nigeria':'A man shares his views with a Genius TV interviewer.', 'presenter':'A presenter in purple speaks to camera beside yellow buses.'}.get(i,'')
     return f'<img src="/{i}.webp" alt="{alt}" loading="lazy">'
 def display(text):
     return '<span>' + '</span><span>'.join(text.split('|'))+'</span>'
@@ -38,7 +39,7 @@ def hero():
     <p>Genius TV is an online TV station covering Nigerian people, places, lifestyle, politics, culture, entertainment, and more.</p></div></div>
     <div aria-hidden="true" class="panel orange grid">{heading}</div></div></section>'''
 shows={'the-issues':('issues','Public affairs','The Issues looks at the public debates shaping Nigeria. In this episode, an activist responds to questions about the right to protest during Nnamdi Kanu’s trial.'),
-       'streetpinions':('street','Vox pop','StreetPinions gives everyday Nigerians the microphone to speak their minds on politics, social issues and trending topics in Nigeria and beyond.'),
+       'streetpinions':('streetpinions','Vox pop','StreetPinions gives everyday Nigerians the microphone to speak their minds on politics, social issues and trending topics in Nigeria and beyond.'),
        'the-convo':('still2','Sit-down interviews','On The Convo, we sit down with experts and people who work in the field. They explain what they do, what they’ve learned and what people often get wrong about their work.')}
 def feature(key):
     img,tag,copy=shows[key]
@@ -46,22 +47,22 @@ def feature(key):
     <div><p>{copy}</p>{link(key,'Explore show ↗','cta')}</div></article>'''
 def collection():
     return '''<section class="collection"><h2>Our Content</h2><div class="tiles">'''+''.join(
-        link(key,picture(src)+title) for key,src,title in [('streetpinions','street','StreetPinions'),('the-convo','still0','The Convo'),
-        ('the-issues','issues','The Issues'),('appearances','still1','Get on Genius TV')])+'</div></section>'
+        link(key,picture(src)+title) for key,src,title in [('streetpinions','streetpinions','StreetPinions'),('the-convo','still0','The Convo'),
+        ('the-issues','issues','The Issues'),('appearances','presenter','Get on Genius TV')])+'</div></section>'
 def bands():
     return '<section class="bands">'+''.join(link(k,arrow+label+arrow) for k,label in [('contact','Contact us'),('advertise','Sponsor'),('appearances','Get on TV')])+'</section>'
 def home():
     return hero()+f'''<section class="manifest"><div class="statement"><h2>Nigerian<br>stories.<br>Real voices.</h2>
     <div><h3>What’s everyone talking about?</h3><p>We follow the conversations shaping life in Nigeria, from the cost of a bus ride to the next big sound out of Lagos.</p>{link('shows','Our shows ↗','cta')}</div>
     <div class="ticker">Politics　　 Culture　　 Lifestyle　　 Entertainment　　 People　　 Places　　 Politics　　 Culture　　 Lifestyle</div></div></section>
-    <section class="place">{picture('still1')}<h2>Made in<br>Nigeria</h2><div><h3>On the street, in the studio and everywhere in between.</h3>{link('about','About us ↗','cta')}</div></section>
-    <section class="split"><h2>Meet the<br>shows</h2><div>{link('the-issues',picture('issues')+'The Issues')}{link('streetpinions',picture('street')+'StreetPinions')}{link('the-convo',picture('still2')+'The Convo')}</div></section>'''+collection()+bands()
+    <section class="place">{picture('made-in-nigeria')}<h2>Made in<br>Nigeria</h2><div><h3>On the street, in the studio and everywhere in between.</h3>{link('about','About us ↗','cta')}</div></section>
+    <section class="split"><h2>Meet the<br>shows</h2><div>{link('the-issues',picture('issues')+'The Issues')}{link('streetpinions',picture('streetpinions')+'StreetPinions')}{link('the-convo',picture('still2')+'The Convo')}</div></section>'''+collection()+bands()
 def about():
     return intro('Ready for|Genius TV?|We are!','We’re an online TV station covering Nigerian life, one conversation at a time.',
       'People, places, politics, entertainment and culture. We put the people who live the story in front of the camera.','about')+'''
       <section id="more" class="place">'''+picture('still3')+'''<h2>Our<br>approach</h2><div><h3>Start with a question. Give people room to answer.</h3></div></section>'''+''.join(
       f'<section class="chapter"><div><h2>{heading}</h2><p>{text}</p></div>{picture(img)}<b>0{i}</b></section>'
-      for i,(heading,text,img) in enumerate([('People','On StreetPinions, everyday Nigerians share their views on the issues affecting their lives.','street'),('Places','Markets, bus stops and neighbourhood streets are our locations.','still1'),('Culture','On The Convo, experts and practitioners share what they’ve learned from working in their fields.','still0')],1))+bands()
+      for i,(heading,text,img) in enumerate([('People','On StreetPinions, everyday Nigerians share their views on the issues affecting their lives.','streetpinions'),('Places','Markets, bus stops and neighbourhood streets are our locations.','still1'),('Culture','On The Convo, experts and practitioners share what they’ve learned from working in their fields.','still0')],1))+bands()
 def work():
     roles=[
         ('Interviewer / Vox Pop Host','In person in Lagos · Flexible shoot dates','Ask people on the street about politics, culture and everyday life. Bring a short on-camera introduction to your application.','Z95Wvo'),
